@@ -32,8 +32,8 @@ public class snap : MonoBehaviour
     // Call this method when the VR player drops the object
     public void OnDrop()
     {
-        // reset orientation
-        transform.rotation = Quaternion.identity;
+        // rotate 90 degrees on y axis
+        transform.rotation = Quaternion.Euler(0, 90, 0);
         // collisions back
         Collider[] colliders = GetComponentsInChildren<Collider>();
         foreach (var collider in colliders)
@@ -46,19 +46,34 @@ public class snap : MonoBehaviour
         {
             if (hitCollider != null && hitCollider.gameObject != this.gameObject)
             {
-            snap otherSnap = hitCollider.GetComponent<snap>();
-            if (otherSnap != null)
-            {
-                // Check if this object is above the other object
-                if (transform.position.y > hitCollider.transform.position.y)
+                snap otherSnap = hitCollider.GetComponent<snap>();
+                if (otherSnap != null)
                 {
-                // Snap this object on top of the other object
-                Vector3 newPosition = hitCollider.transform.position;
-                newPosition.y += hitCollider.bounds.size.y; // Adjust the y position to be on top
-                transform.position = newPosition;
-                break;
+                    // Check if this object is above the other object
+                    if (transform.position.y > hitCollider.transform.position.y)
+                    {
+                        // Check if there is already an object snapped on top
+                        Collider[] aboveColliders = Physics.OverlapSphere(hitCollider.transform.position + Vector3.up * hitCollider.bounds.size.y, snapRadius, snapLayerMask);
+                        bool isAlreadySnapped = false;
+                        foreach (var aboveCollider in aboveColliders)
+                        {
+                            if (aboveCollider != null && aboveCollider.gameObject != this.gameObject && aboveCollider.transform.position.y > hitCollider.transform.position.y)
+                            {
+                                isAlreadySnapped = true;
+                                break;
+                            }
+                        }
+
+                        if (!isAlreadySnapped)
+                        {
+                            // Snap this object on top of the other object
+                            Vector3 newPosition = hitCollider.transform.position;
+                            newPosition.y += hitCollider.bounds.size.y; // Adjust the y position to be on top
+                            transform.position = newPosition;
+                            break;
+                        }
+                    }
                 }
-            }
             }
         }
     }
