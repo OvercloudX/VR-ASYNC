@@ -11,7 +11,7 @@ public class respawn : MonoBehaviour
     void Start()
     {
         // start player at respawn point
-        transform.position = respawnPoint.position;
+        // transform.position = respawnPoint.position;
     }
 
     // Update is called once per frame
@@ -22,7 +22,15 @@ public class respawn : MonoBehaviour
         {
             // respawn player at respawn point
             transform.position = respawnPoint.position;
+            transform.rotation = respawnPoint.rotation;
         }
 
+    }
+
+    public void respawnPlayer()
+    {
+        // respawn player at respawn point
+        transform.position = respawnPoint.position;
+        transform.rotation = respawnPoint.rotation;
     }
 }
