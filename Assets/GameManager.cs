@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
 
     private int turn=0;
 
-    private int turnsDuration = 5;
+    private int turnsDuration = 15;
 
     // Start is called before the first frame update
     void Start()
@@ -53,11 +53,37 @@ public class GameManager : MonoBehaviour
 
     IEnumerator PlayingFastReplay()
     {
-
-        // replay
+        // move player
         player.GetComponent<respawn>().respawnPoint = FloatingSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
-        yield return new WaitForSeconds(turnsDuration);
+
+        // start replay of the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StartReplaying();
+        }
+
+        // wait for all the CubeMove2.isReplaying to be false
+        bool allStopped = false;
+        while (!allStopped)
+        {
+            allStopped = true;
+            foreach (Transform child in blocks.transform)
+            {
+                if (child.GetComponent<CubeMove2>().isReplaying)
+                {
+                    allStopped = false;
+                    break;
+                }
+            }
+            yield return null;
+        }
+
+        // stop replay of the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StopReplaying();
+        }
 
         // start replay of the cannon
 
@@ -78,8 +104,20 @@ public class GameManager : MonoBehaviour
         }
         player.GetComponent<respawn>().respawnPlayer();
 
+        // start recording for all the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StartRecording();
+        }
+
         // let it play for x seconds
         yield return new WaitForSeconds(turnsDuration);
+
+        // stop recording for all the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StopRecording();
+        }
 
         // move the player to the cannon
         if (turn % 2 != 0)
