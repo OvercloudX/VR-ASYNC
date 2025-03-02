@@ -1,0 +1,149 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+
+    // player
+    public GameObject player;
+    // spawn point
+    public Transform playerSpawnPoint;
+    public Transform roomSpawnPoint;
+    public Transform spawnPointIsland1;
+    public Transform spawnPointIsland2;
+    public Transform cannon1SpawnPoint;
+    public Transform cannon2SpawnPoint;
+    public Transform FloatingSpawnPoint;
+
+    public GameObject textMeshPro;
+
+    public GameObject blocks;
+
+    private int turn=0;
+
+    private int turnsDuration = 15;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
+        player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
+        player.GetComponent<respawn>().respawnPlayer();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void startTurn()
+    {
+        turn++;
+
+        // replay the scene if it can happen
+        if (turn > 1)
+        {
+            StartCoroutine(PlayingFastReplay());
+        } else {
+            StartCoroutine(PlayingTurn());
+        }
+    }
+
+    IEnumerator PlayingFastReplay()
+    {
+        // move player
+        player.GetComponent<respawn>().respawnPoint = FloatingSpawnPoint;
+        player.GetComponent<respawn>().respawnPlayer();
+
+        // start replay of the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StartReplaying();
+        }
+
+        // wait for all the CubeMove2.isReplaying to be false
+        bool allStopped = false;
+        while (!allStopped)
+        {
+            allStopped = true;
+            foreach (Transform child in blocks.transform)
+            {
+                if (child.GetComponent<CubeMove2>().isReplaying)
+                {
+                    allStopped = false;
+                    break;
+                }
+            }
+            yield return null;
+        }
+
+        // stop replay of the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StopReplaying();
+        }
+
+        // start replay of the cannon
+
+        // start a countdown of the turn
+        StartCoroutine(PlayingTurn());
+    }
+
+    IEnumerator PlayingTurn()
+    {
+        // respawn the player in his island
+        if (turn % 2 != 0)
+        {
+            player.GetComponent<respawn>().respawnPoint = spawnPointIsland1;
+        }
+        else
+        {
+            player.GetComponent<respawn>().respawnPoint = spawnPointIsland2;
+        }
+        player.GetComponent<respawn>().respawnPlayer();
+
+        // start recording for all the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StartRecording();
+        }
+
+        // let it play for x seconds
+        yield return new WaitForSeconds(turnsDuration);
+
+        // stop recording for all the blocks
+        foreach (Transform child in blocks.transform)
+        {
+            child.GetComponent<CubeMove2>().StopRecording();
+        }
+
+        // move the player to the cannon
+        if (turn % 2 != 0)
+        {
+            player.GetComponent<respawn>().respawnPoint = cannon1SpawnPoint;
+        }
+        else
+        {
+            player.GetComponent<respawn>().respawnPoint = cannon2SpawnPoint;
+        }
+        player.GetComponent<respawn>().respawnPlayer();
+
+        // check if lose
+
+        // start the cannon coroutine
+        StartCoroutine(PlayingCannon());
+    }
+
+    IEnumerator PlayingCannon()
+    {
+        // let it play for x seconds
+        yield return new WaitForSeconds(turnsDuration);
+
+        // move the player to the room
+        textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
+        player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
+        player.GetComponent<respawn>().respawnPlayer();
+    }
+}
