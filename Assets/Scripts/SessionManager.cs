@@ -1,17 +1,14 @@
-/*using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class SessionManager : MonoBehaviour
 {
-    public float sessionDuration = 60f; // Durée en secondes
+    public float sessionDuration = 60f; 
     private float timer;
-    public GameObject switchPlayerScreen; // UI à afficher quand le temps est écoulé
-    public XRRayInteractor leftHandInteractor; // Référence au raycast de la main gauche
-    public XRRayInteractor rightHandInteractor; // Référence au raycast de la main droite
-    public XRInteractorLineVisual leftHandLineVisual; // Pour cacher la ligne du raycast
-    public XRInteractorLineVisual rightHandLineVisual;
+    public GameObject switchPlayerScreen; 
+    public MonoBehaviour mvtController;
+    public XRRayInteractor leftHandInteractor; 
+    public XRRayInteractor rightHandInteractor; 
     private bool sessionActive = true;
 
     void Start()
@@ -36,14 +33,19 @@ public class SessionManager : MonoBehaviour
     {
         sessionActive = false;
         switchPlayerScreen.SetActive(true);
+        mvtController.enabled = false;
+        leftHandInteractor.raycastMask = LayerMask.GetMask("UI");
+        rightHandInteractor.raycastMask = LayerMask.GetMask("UI");
+
     }
 
-    public void StartNewSession()
+    public void StartSession()
     {
         timer = sessionDuration;
         sessionActive = true;
         switchPlayerScreen.SetActive(false);
+        mvtController.enabled = true;
+        leftHandInteractor.raycastMask = LayerMask.GetMask("Everything");
+        rightHandInteractor.raycastMask = LayerMask.GetMask("Everything");
     }
 }
-
-*/
