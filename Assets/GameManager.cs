@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public GameObject rockets;
 
     // list of trophees for players
     public List<GameObject> trophees1;
@@ -34,6 +35,9 @@ public class GameManager : MonoBehaviour
         textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
         player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
+
+        // start the game
+        //startTurn();
     }
 
     // Update is called once per frame
@@ -145,9 +149,30 @@ public class GameManager : MonoBehaviour
         // let it play for x seconds
         yield return new WaitForSeconds(turnsDuration);
 
-        // move the player to the room
-        textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
-        player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
-        player.GetComponent<respawn>().respawnPlayer();
+
+        if(false){ // if win
+            StartCoroutine(endGame());
+        }
+        else{
+            // move the player to the room
+            textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
+            player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
+            player.GetComponent<respawn>().respawnPlayer();
+        }
+    }
+
+    public IEnumerator endGame()
+    {
+        // check if player 1 or player 2 won
+        // display the winner
+
+        // fire the fireworks
+        foreach (Transform child in rockets.transform)
+        {
+            // activate the rocket
+            child.gameObject.SetActive(true);
+            // wait random time between .1 and .5 seconds
+            yield return new WaitForSeconds(Random.Range(.1f, .5f));
+        }
     }
 }
