@@ -155,7 +155,14 @@ public class GameManager : MonoBehaviour
         }
         else{
             // move the player to the room
-            textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
+            if (turn % 2 != 1)
+            {
+                textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
+            }
+            else
+            {
+                textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
+            }
             player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
             player.GetComponent<respawn>().respawnPlayer();
         }
