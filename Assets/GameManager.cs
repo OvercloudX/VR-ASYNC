@@ -5,6 +5,10 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
 
+    // list of trophees for players
+    public List<GameObject> trophees1;
+    public List<GameObject> trophees2;
+
     // player
     public GameObject player;
     // spawn point
@@ -85,8 +89,6 @@ public class GameManager : MonoBehaviour
             child.GetComponent<CubeMove2>().StopReplaying();
         }
 
-        // start replay of the cannon
-
         // start a countdown of the turn
         StartCoroutine(PlayingTurn());
     }
@@ -130,14 +132,16 @@ public class GameManager : MonoBehaviour
         }
         player.GetComponent<respawn>().respawnPlayer();
 
-        // check if lose
-
         // start the cannon coroutine
         StartCoroutine(PlayingCannon());
     }
 
     IEnumerator PlayingCannon()
     {
+        // start recording for the cannon
+
+        // start replay for the cannon
+
         // let it play for x seconds
         yield return new WaitForSeconds(turnsDuration);
 
