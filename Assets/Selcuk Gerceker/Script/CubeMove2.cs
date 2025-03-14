@@ -60,6 +60,8 @@ public class CubeMove2 : MonoBehaviour
     {
         isReplaying = true;  // Set the flag to indicate replaying is happening
 
+        Debug.Log("[CubeMove2] ReplayMovements started..." + savedPositions.Count);
+
         for (int i = 0; i < savedPositions.Count; i++)
         {
             float waitTime = savedPositions[i][6] / 1000f;
@@ -197,5 +199,7 @@ public class CubeMove2 : MonoBehaviour
         {
             Debug.Log("[CubeMove2] No replay in progress...");
         }
+
+        position.Clear();
     }
 }
