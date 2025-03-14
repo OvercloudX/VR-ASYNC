@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public GameObject rockets;
 
     // list of trophees for players
     public List<GameObject> trophees1;
@@ -28,12 +29,19 @@ public class GameManager : MonoBehaviour
 
     private int turnsDuration = 15;
 
+    public DisplayTemporaryText tempText;
+
     // Start is called before the first frame update
     void Start()
     {
         textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
         player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
+
+        // start the game
+        //startTurn();
+
+        //tempText.DisplayTextForSeconds("Protect your objects !", 10);
     }
 
     // Update is called once per frame
@@ -60,6 +68,8 @@ public class GameManager : MonoBehaviour
         // move player
         player.GetComponent<respawn>().respawnPoint = FloatingSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
+
+        tempText.showRecording();
 
         // start replay of the blocks
         foreach (Transform child in blocks.transform)
@@ -89,6 +99,8 @@ public class GameManager : MonoBehaviour
             child.GetComponent<CubeMove2>().StopReplaying();
         }
 
+        tempText.hideRecording();
+
         // start a countdown of the turn
         StartCoroutine(PlayingTurn());
     }
@@ -110,6 +122,12 @@ public class GameManager : MonoBehaviour
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StartRecording();
+        }
+
+        if (turn <= 2){
+            tempText.DisplayTextForSeconds("Protect your objects !", 4);
+        } else {
+            tempText.DisplayTextForSeconds("GO !", 2);
         }
 
         // let it play for x seconds
@@ -142,12 +160,48 @@ public class GameManager : MonoBehaviour
 
         // start replay for the cannon
 
-        // let it play for x seconds
-        yield return new WaitForSeconds(turnsDuration);
 
-        // move the player to the room
-        textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
-        player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
-        player.GetComponent<respawn>().respawnPlayer();
+        if (turn <= 2){
+            tempText.DisplayTextForSeconds("Destroy the ennemie's objects !", 4);
+        } else {
+            tempText.DisplayTextForSeconds("DESTRUCTION !", 2);
+        }
+
+
+        // let it play for x seconds
+        yield return new WaitForSeconds(2);//turnsDuration);
+
+
+        if(false){ // if win
+            StartCoroutine(endGame());
+        }
+        else{
+            // move the player to the room
+            if (turn % 2 != 1)
+            {
+                textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
+            }
+            else
+            {
+                textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 2";
+            }
+            player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
+            player.GetComponent<respawn>().respawnPlayer();
+        }
+    }
+
+    public IEnumerator endGame()
+    {
+        // check if player 1 or player 2 won
+        // display the winner
+
+        // fire the fireworks
+        foreach (Transform child in rockets.transform)
+        {
+            // activate the rocket
+            child.gameObject.SetActive(true);
+            // wait random time between .1 and .5 seconds
+            yield return new WaitForSeconds(Random.Range(.1f, .5f));
+        }
     }
 }
