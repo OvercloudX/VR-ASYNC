@@ -167,6 +167,30 @@ public class CubeMove2 : MonoBehaviour
         {
             isRecording = false;
             Debug.Log("[CubeMove2] Recording stopped.");
+
+            // Create a new JSON array for the current position
+            JSONArray currentPosition = new JSONArray();
+            // Add the current position to the array
+            currentPosition.Add(transform.position.x);
+            currentPosition.Add(transform.position.y);
+            currentPosition.Add(transform.position.z);
+            // add the rotation
+            currentPosition.Add(transform.rotation.eulerAngles.x);
+            currentPosition.Add(transform.rotation.eulerAngles.y);
+            currentPosition.Add(transform.rotation.eulerAngles.z);
+            // Add the time difference between the current and previous position
+            currentPosition.Add(((double)(DateTime.UtcNow - new DateTime(2024, 1, 1)).TotalMilliseconds) - timestamp);
+
+            timestamp = (double)(DateTime.UtcNow - new DateTime(2024, 1, 1)).TotalMilliseconds;
+
+            // Add the current position to the existing position history
+            position.Add(currentPosition);
+
+            // Update the previous position to the current one
+            previousPosition = transform.position;
+
+            // Indicate that the object has moved
+            hasMoved = true;
         }
         else
         {

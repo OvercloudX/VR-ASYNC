@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
 
     private int turnsDuration = 15;
 
+    public DisplayTemporaryText tempText;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -38,6 +40,8 @@ public class GameManager : MonoBehaviour
 
         // start the game
         //startTurn();
+
+        //tempText.DisplayTextForSeconds("Protect your objects !", 10);
     }
 
     // Update is called once per frame
@@ -64,6 +68,8 @@ public class GameManager : MonoBehaviour
         // move player
         player.GetComponent<respawn>().respawnPoint = FloatingSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
+
+        tempText.showRecording();
 
         // start replay of the blocks
         foreach (Transform child in blocks.transform)
@@ -93,6 +99,8 @@ public class GameManager : MonoBehaviour
             child.GetComponent<CubeMove2>().StopReplaying();
         }
 
+        tempText.hideRecording();
+
         // start a countdown of the turn
         StartCoroutine(PlayingTurn());
     }
@@ -114,6 +122,12 @@ public class GameManager : MonoBehaviour
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StartRecording();
+        }
+
+        if (turn <= 2){
+            tempText.DisplayTextForSeconds("Protect your objects !", 4);
+        } else {
+            tempText.DisplayTextForSeconds("GO !", 2);
         }
 
         // let it play for x seconds
@@ -145,6 +159,14 @@ public class GameManager : MonoBehaviour
         // start recording for the cannon
 
         // start replay for the cannon
+
+
+        if (turn <= 2){
+            tempText.DisplayTextForSeconds("Destroy the ennemie's objects !", 4);
+        } else {
+            tempText.DisplayTextForSeconds("DESTRUCTION !", 2);
+        }
+
 
         // let it play for x seconds
         yield return new WaitForSeconds(2);//turnsDuration);
