@@ -147,7 +147,7 @@ public class GameManager : MonoBehaviour
         // start replay for the cannon
 
         // let it play for x seconds
-        yield return new WaitForSeconds(turnsDuration);
+        yield return new WaitForSeconds(2);//turnsDuration);
 
 
         if(false){ // if win
