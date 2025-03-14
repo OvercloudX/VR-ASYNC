@@ -482,9 +482,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: VR_Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6084944234662577289, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
+      propertyPath: m_Name
+      value: LeftHand
+      objectReference: {fileID: 0}
     - target: {fileID: 6225493649311271701, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
       propertyPath: m_MoveSpeed
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6861726778255187507, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6861726778255187507, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8502114659564539359, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -531,7 +543,8 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6527004538828952789, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1144724997943717482, guid: 3f1e22ab295cba9aaa6320b8b212d62f, type: 3}
