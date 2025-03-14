@@ -3,22 +3,37 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class CannonManager : MonoBehaviour
 {
+    private Transform core;
     private Transform cannon;
     private XRSocketInteractor socket;
-    
+
+    [SerializeField]
+    private Transform newCore;
+
+    [SerializeField]
+    private int coreNb;
 
     // Start is called before the first frame update
     void Start()
     {
-        foreach (Transform child in GameObject.Find("FullCannon").transform)
+        for(int i = 1; i <= coreNb; i++)
+        {
+            Vector3 spawnPosition = gameObject.transform.position + new Vector3(0, 0, 0.5f * i); 
+            Quaternion spawnRotation = Quaternion.identity;
+            Instantiate(newCore, spawnPosition, spawnRotation);
+        }
+        foreach (Transform child in transform)
         {
             if (child.name == "Cannon")
             {
                 cannon = child;
-            }
-            else if (child.name == "SpawnPoint")
-            {
-                socket = child.GetComponent<XRSocketInteractor>();
+                foreach (Transform inChild in cannon)
+                {
+                    if (inChild.name.Equals("SpawnPoint"))
+                    {
+                        socket = inChild.GetComponent<XRSocketInteractor>();
+                    }
+                }
             }
         }
 
@@ -31,8 +46,9 @@ public class CannonManager : MonoBehaviour
 
     private void OnBulletInserted(SelectEnterEventArgs args)
     {
-        if (args.interactableObject.transform == transform) 
+        if(LayerMask.LayerToName(args.interactableObject.transform.gameObject.layer).Equals("Core"))
         {
+            core = args.interactableObject.transform;
             PerformAction();
         }
     }
@@ -43,18 +59,19 @@ public class CannonManager : MonoBehaviour
 
     }
 
-    void PerformAction()
+    private void PerformAction()
     {
-        Rigidbody rg = GetComponent<Rigidbody>();
+        Rigidbody rg = core.GetComponent<Rigidbody>();
         if (rg.isKinematic)
         {
             rg.isKinematic = false;
         }
         Vector3 force = cannon.transform.forward;
-        float intensity = 50f;
+        float intensity = 15f;
 
-        var interactable = GetComponent<IXRSelectInteractable>();
+        var interactable = core.GetComponent<IXRSelectInteractable>();
         socket.interactionManager.SelectExit(socket, interactable);
+
         rg.AddForce(force * intensity, ForceMode.Impulse);
     }
 }
