@@ -20,6 +20,10 @@ public class GameManager : MonoBehaviour
     public Transform cannon1SpawnPoint;
     public Transform cannon2SpawnPoint;
     public Transform FloatingSpawnPoint;
+    public Transform cannon1;
+    public Transform cannon2;
+    public GameObject cannon;
+    private GameObject cannonObj;
 
     public GameObject textMeshPro;
 
@@ -110,10 +114,12 @@ public class GameManager : MonoBehaviour
         // respawn the player in his island
         if (turn % 2 != 0)
         {
+            cannonObj = Instantiate(cannon, cannon1.position, cannon1.rotation);
             player.GetComponent<respawn>().respawnPoint = spawnPointIsland1;
         }
         else
         {
+            cannonObj = Instantiate(cannon, cannon2.position, cannon2.rotation);
             player.GetComponent<respawn>().respawnPoint = spawnPointIsland2;
         }
         player.GetComponent<respawn>().respawnPlayer();
@@ -167,6 +173,11 @@ public class GameManager : MonoBehaviour
             tempText.DisplayTextForSeconds("DESTRUCTION !", 2);
         }
 
+        yield return new WaitForSeconds(turnsDuration);
+        if (cannonObj != null)
+        {
+            DestroyImmediate(cannonObj);
+        }
 
         // let it play for x seconds
         yield return new WaitForSeconds(2);//turnsDuration);
