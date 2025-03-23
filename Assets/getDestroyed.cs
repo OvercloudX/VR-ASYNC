@@ -4,13 +4,11 @@ using UnityEngine;
 
 public class getDestroyed : MonoBehaviour
 {
-    public GameObject bullet;
-
     public bool isDestroyed = false;
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject == bullet)
+        if (collision.gameObject.tag == "Bullet")
         {
             Destroy(gameObject);
             isDestroyed = true;

@@ -20,10 +20,6 @@ public class GameManager : MonoBehaviour
     public Transform cannon1SpawnPoint;
     public Transform cannon2SpawnPoint;
     public Transform FloatingSpawnPoint;
-    public Transform cannon1;
-    public Transform cannon2;
-    public GameObject cannon;
-    private GameObject cannonObj;
 
     public GameObject textMeshPro;
 
@@ -173,14 +169,14 @@ public class GameManager : MonoBehaviour
             tempText.DisplayTextForSeconds("DESTRUCTION !", 2);
         }
 
-        yield return new WaitForSeconds(turnsDuration);
+        yield return new WaitForSeconds(turnsDuration*10);
         if (cannonObj != null)
         {
             DestroyImmediate(cannonObj);
         }
 
         // let it play for x seconds
-        yield return new WaitForSeconds(2);//turnsDuration);
+        //yield return new WaitForSeconds(2);//turnsDuration);
 
 
         if(false){ // if win
