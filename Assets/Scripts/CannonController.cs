@@ -33,7 +33,7 @@ public class CannonController : MonoBehaviour
     private IEnumerator Cooldown()
     {
         isCooldown = true;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(3);
         isCooldown = false;
     }
     private void OnActivate(ActivateEventArgs args)

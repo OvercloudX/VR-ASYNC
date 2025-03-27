@@ -2626,10 +2626,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 119692081}
     m_Modifications:
-    - target: {fileID: 626995903288542360, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
-      propertyPath: newMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 2806ce35c0a6c93499cc6de04055d9d4, type: 2}
     - target: {fileID: 2651102686178797329, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: respawnPoint
       value: 
@@ -4720,7 +4716,7 @@ PrefabInstance:
     - target: {fileID: 626995903288542360, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: newMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: f15d3e742a1142741b5ebcba4fd016fc, type: 2}
+      objectReference: {fileID: 2100000, guid: 2806ce35c0a6c93499cc6de04055d9d4, type: 2}
     - target: {fileID: 2651102686178797329, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: respawnPoint
       value: 
@@ -4733,26 +4729,10 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 1168995136}
-    - target: {fileID: 5125605997464014019, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
-      propertyPath: m_Constraints
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5125605997464014019, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5125605997464014019, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5278279318726968966, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 1168995136}
-    - target: {fileID: 5325289792661997236, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5608446009531816863, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: respawnPoint
       value: 

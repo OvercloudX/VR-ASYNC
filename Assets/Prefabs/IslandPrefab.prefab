@@ -952,7 +952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587e235c908b3b24fbbfa253ee0cdbed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  newMaterial: {fileID: 2100000, guid: 585d0556ab356fa45a510a1110b4c5fb, type: 2}
+  newMaterial: {fileID: 2100000, guid: f15d3e742a1142741b5ebcba4fd016fc, type: 2}
 --- !u!1001 &74302188318707411
 PrefabInstance:
   m_ObjectHideFlags: 0
