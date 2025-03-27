@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 
     // player
     public GameObject player;
+    public GameObject body;
     // spawn point
     public Transform playerSpawnPoint;
     public Transform roomSpawnPoint;
@@ -27,9 +28,15 @@ public class GameManager : MonoBehaviour
 
     private int turn=0;
 
-    private int turnsDuration = 15;
+    private int turnsDuration = 30;
 
     public DisplayTemporaryText tempText;
+    public GameObject cannon1;
+    public GameObject cannon2;
+    public GameObject bullet1;
+    public GameObject bullet2;
+
+
 
     // Start is called before the first frame update
     void Start()
@@ -39,9 +46,8 @@ public class GameManager : MonoBehaviour
         player.GetComponent<respawn>().respawnPlayer();
 
         // start the game
-        //startTurn();
-
-        //tempText.DisplayTextForSeconds("Protect your objects !", 10);
+        // turn = 5;
+        // startTurn();
     }
 
     // Update is called once per frame
@@ -71,10 +77,29 @@ public class GameManager : MonoBehaviour
 
         tempText.showRecording();
 
+
         // start replay of the blocks
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StartReplaying();
+        }
+        cannon1.GetComponent<CubeMove2>().StartReplaying();
+        bullet1.GetComponent<CubeMove2>().StartReplaying();
+        cannon2.GetComponent<CubeMove2>().StartReplaying();
+        bullet2.GetComponent<CubeMove2>().StartReplaying();
+        foreach (Transform child in body.transform)
+        {
+            child.GetComponent<follow>().isActive = false;
+            child.GetComponent<Renderer>().enabled = true;
+            child.GetComponent<CubeMove2>().StartReplaying();
+        }
+        foreach (GameObject trophee in trophees1)
+        {
+            trophee.GetComponent<CubeMove2>().StartReplaying();
+        }
+        foreach (GameObject trophee in trophees2)
+        {
+            trophee.GetComponent<CubeMove2>().StartReplaying();
         }
 
         // wait for all the CubeMove2.isReplaying to be false
@@ -98,6 +123,24 @@ public class GameManager : MonoBehaviour
         {
             child.GetComponent<CubeMove2>().StopReplaying();
         }
+        cannon1.GetComponent<CubeMove2>().StopReplaying();
+        bullet1.GetComponent<CubeMove2>().StopReplaying();
+        cannon2.GetComponent<CubeMove2>().StopReplaying();
+        bullet2.GetComponent<CubeMove2>().StopReplaying();
+        foreach (Transform child in body.transform)
+        {
+            child.GetComponent<CubeMove2>().StopReplaying();
+            child.GetComponent<follow>().isActive = true;
+            child.GetComponent<Renderer>().enabled = false;
+        }
+        foreach (GameObject trophee in trophees1)
+        {
+            trophee.GetComponent<CubeMove2>().StopReplaying();
+        }
+        foreach (GameObject trophee in trophees2)
+        {
+            trophee.GetComponent<CubeMove2>().StopReplaying();
+        }
 
         tempText.hideRecording();
 
@@ -110,12 +153,10 @@ public class GameManager : MonoBehaviour
         // respawn the player in his island
         if (turn % 2 != 0)
         {
-            cannonObj = Instantiate(cannon, cannon1.position, cannon1.rotation);
             player.GetComponent<respawn>().respawnPoint = spawnPointIsland1;
         }
         else
         {
-            cannonObj = Instantiate(cannon, cannon2.position, cannon2.rotation);
             player.GetComponent<respawn>().respawnPoint = spawnPointIsland2;
         }
         player.GetComponent<respawn>().respawnPlayer();
@@ -125,21 +166,33 @@ public class GameManager : MonoBehaviour
         {
             child.GetComponent<CubeMove2>().StartRecording();
         }
+        cannon1.GetComponent<CubeMove2>().StartRecording();
+        bullet1.GetComponent<CubeMove2>().StartRecording();
+        cannon2.GetComponent<CubeMove2>().StartRecording();
+        bullet2.GetComponent<CubeMove2>().StartRecording();
+        foreach (Transform child in body.transform)
+        {
+            child.GetComponent<follow>().isActive = true;
+            child.GetComponent<Renderer>().enabled = false;
+            child.GetComponent<CubeMove2>().StartRecording();
+        }
+        foreach (GameObject trophee in trophees1)
+        {
+            trophee.GetComponent<CubeMove2>().StartRecording();
+        }
+        foreach (GameObject trophee in trophees2)
+        {
+            trophee.GetComponent<CubeMove2>().StartRecording();
+        }
 
         if (turn <= 2){
-            tempText.DisplayTextForSeconds("Protect your objects !", 4);
+            tempText.DisplayTextForSeconds("Protect your objects !", 10);
         } else {
-            tempText.DisplayTextForSeconds("GO !", 2);
+            tempText.DisplayTextForSeconds("GO !", 5);
         }
 
         // let it play for x seconds
         yield return new WaitForSeconds(turnsDuration);
-
-        // stop recording for all the blocks
-        foreach (Transform child in blocks.transform)
-        {
-            child.GetComponent<CubeMove2>().StopRecording();
-        }
 
         // move the player to the cannon
         if (turn % 2 != 0)
@@ -158,28 +211,43 @@ public class GameManager : MonoBehaviour
 
     IEnumerator PlayingCannon()
     {
-        // start recording for the cannon
-
-        // start replay for the cannon
-
-
         if (turn <= 2){
-            tempText.DisplayTextForSeconds("Destroy the ennemie's objects !", 4);
+            tempText.DisplayTextForSeconds("Destroy the ennemie's objects !", 10);
         } else {
-            tempText.DisplayTextForSeconds("DESTRUCTION !", 2);
+            tempText.DisplayTextForSeconds("DESTRUCTION !", 5);
         }
 
-        yield return new WaitForSeconds(turnsDuration*10);
-        if (cannonObj != null)
+        yield return new WaitForSeconds(turnsDuration);
+
+        // stop recording
+
+        foreach (Transform child in blocks.transform)
         {
-            DestroyImmediate(cannonObj);
+            child.GetComponent<CubeMove2>().StopRecording();
         }
 
-        // let it play for x seconds
-        //yield return new WaitForSeconds(2);//turnsDuration);
+        cannon1.GetComponent<CubeMove2>().StopRecording();
+        bullet1.GetComponent<CubeMove2>().StopRecording();
+        cannon2.GetComponent<CubeMove2>().StopRecording();
+        bullet2.GetComponent<CubeMove2>().StopRecording();
+
+        foreach (Transform child in body.transform)
+        {
+            child.GetComponent<CubeMove2>().StopRecording();
+            child.GetComponent<follow>().isActive = false;
+        }
+
+        foreach (GameObject trophee in trophees1)
+        {
+            trophee.GetComponent<CubeMove2>().StopRecording();
+        }
+        foreach (GameObject trophee in trophees2)
+        {
+            trophee.GetComponent<CubeMove2>().StopRecording();
+        }
 
 
-        if(false){ // if win
+        if(player1Win() || player2Win()) { // if win
             StartCoroutine(endGame());
         }
         else{
@@ -210,5 +278,39 @@ public class GameManager : MonoBehaviour
             // wait random time between .1 and .5 seconds
             yield return new WaitForSeconds(Random.Range(.1f, .5f));
         }
+
+        // print the winner.
+        if (player1Win())
+        {
+            tempText.DisplayTextForSeconds("Player 1 wins !", 10);
+        }
+        else
+        {
+            tempText.DisplayTextForSeconds("Player 2 wins !", 10);
+        }
+    }
+
+    private bool player1Win()
+    {
+        foreach(GameObject trophee in trophees1)
+        {
+            if (!trophee.GetComponent<getDestroyed>().isDestroyed)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private bool player2Win()
+    {
+        foreach(GameObject trophee in trophees2)
+        {
+            if (!trophee.GetComponent<getDestroyed>().isDestroyed)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }
