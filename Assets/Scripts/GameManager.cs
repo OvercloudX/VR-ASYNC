@@ -4,16 +4,18 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    // Reference to the rockets for the end game fireworks
     public GameObject rockets;
 
-    // list of trophees for players
+    // Lists of trophies for players
     public List<GameObject> trophees1;
     public List<GameObject> trophees2;
 
-    // player
+    // Player and related objects
     public GameObject player;
     public GameObject body;
-    // spawn point
+
+    // Spawn points for various game elements
     public Transform playerSpawnPoint;
     public Transform roomSpawnPoint;
     public Transform spawnPointIsland1;
@@ -22,63 +24,69 @@ public class GameManager : MonoBehaviour
     public Transform cannon2SpawnPoint;
     public Transform FloatingSpawnPoint;
 
+    // UI element for displaying text
     public GameObject textMeshPro;
 
+    // Reference to the blocks in the game
     public GameObject blocks;
 
-    private int turn=0;
+    // Current turn number
+    private int turn = 0;
 
-    private int turnsDuration = 30;
+    // Duration of each turn in seconds
+    private int turnsDuration = 10;
 
+    // Reference to a script for displaying temporary text
     public DisplayTemporaryText tempText;
+
+    // References to cannons and bullets
     public GameObject cannon1;
     public GameObject cannon2;
     public GameObject bullet1;
     public GameObject bullet2;
 
-
-
     // Start is called before the first frame update
     void Start()
     {
+        // Initialize the game with Player 1's turn
         textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
         player.GetComponent<respawn>().respawnPoint = roomSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
-
-        // start the game
-        // turn = 5;
-        // startTurn();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        // Currently unused
     }
 
+    // Starts a new turn
     public void startTurn()
     {
         turn++;
 
-        // replay the scene if it can happen
+        // If it's not the first turn, play a fast replay
         if (turn > 1)
         {
             StartCoroutine(PlayingFastReplay());
-        } else {
+        }
+        else
+        {
             StartCoroutine(PlayingTurn());
         }
     }
 
+    // Coroutine for playing a fast replay of the previous turn
     IEnumerator PlayingFastReplay()
     {
-        // move player
+        // Move player to the floating spawn point
         player.GetComponent<respawn>().respawnPoint = FloatingSpawnPoint;
         player.GetComponent<respawn>().respawnPlayer();
 
+        // Show recording text
         tempText.showRecording();
 
-
-        // start replay of the blocks
+        // Start replaying movements for all game objects
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StartReplaying();
@@ -102,7 +110,7 @@ public class GameManager : MonoBehaviour
             trophee.GetComponent<CubeMove2>().StartReplaying();
         }
 
-        // wait for all the CubeMove2.isReplaying to be false
+        // Wait until all objects stop replaying
         bool allStopped = false;
         while (!allStopped)
         {
@@ -118,7 +126,30 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
 
-        // stop replay of the blocks
+        allStopped = false;
+        while (!allStopped)
+        {
+            allStopped = true;
+            if (cannon1.GetComponent<CubeMove2>().isReplaying)
+            {
+                allStopped = false;
+            }
+            if (bullet1.GetComponent<CubeMove2>().isReplaying)
+            {
+                allStopped = false;
+            }
+            if (cannon2.GetComponent<CubeMove2>().isReplaying)
+            {
+                allStopped = false;
+            }
+            if (bullet2.GetComponent<CubeMove2>().isReplaying)
+            {
+                allStopped = false;
+            }
+            yield return null;
+        }
+
+        // Stop replaying movements for all game objects
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StopReplaying();
@@ -142,15 +173,17 @@ public class GameManager : MonoBehaviour
             trophee.GetComponent<CubeMove2>().StopReplaying();
         }
 
+        // Hide recording text
         tempText.hideRecording();
 
-        // start a countdown of the turn
+        // Start the next turn
         StartCoroutine(PlayingTurn());
     }
 
+    // Coroutine for playing a turn
     IEnumerator PlayingTurn()
     {
-        // respawn the player in his island
+        // Respawn the player on their respective island
         if (turn % 2 != 0)
         {
             player.GetComponent<respawn>().respawnPoint = spawnPointIsland1;
@@ -161,7 +194,7 @@ public class GameManager : MonoBehaviour
         }
         player.GetComponent<respawn>().respawnPlayer();
 
-        // start recording for all the blocks
+        // Start recording movements for all game objects
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StartRecording();
@@ -185,16 +218,20 @@ public class GameManager : MonoBehaviour
             trophee.GetComponent<CubeMove2>().StartRecording();
         }
 
-        if (turn <= 2){
+        // Display appropriate message based on the turn number
+        if (turn <= 2)
+        {
             tempText.DisplayTextForSeconds("Protect your objects !", 10);
-        } else {
+        }
+        else
+        {
             tempText.DisplayTextForSeconds("GO !", 5);
         }
 
-        // let it play for x seconds
+        // Wait for the turn duration
         yield return new WaitForSeconds(turnsDuration);
 
-        // move the player to the cannon
+        // Move the player to the cannon
         if (turn % 2 != 0)
         {
             player.GetComponent<respawn>().respawnPoint = cannon1SpawnPoint;
@@ -205,38 +242,40 @@ public class GameManager : MonoBehaviour
         }
         player.GetComponent<respawn>().respawnPlayer();
 
-        // start the cannon coroutine
+        // Start the cannon phase
         StartCoroutine(PlayingCannon());
     }
 
+    // Coroutine for the cannon phase
     IEnumerator PlayingCannon()
     {
-        if (turn <= 2){
+        // Display appropriate message based on the turn number
+        if (turn <= 2)
+        {
             tempText.DisplayTextForSeconds("Destroy the ennemie's objects !", 10);
-        } else {
+        }
+        else
+        {
             tempText.DisplayTextForSeconds("DESTRUCTION !", 5);
         }
 
+        // Wait for the turn duration
         yield return new WaitForSeconds(turnsDuration);
 
-        // stop recording
-
+        // Stop recording movements for all game objects
         foreach (Transform child in blocks.transform)
         {
             child.GetComponent<CubeMove2>().StopRecording();
         }
-
         cannon1.GetComponent<CubeMove2>().StopRecording();
         bullet1.GetComponent<CubeMove2>().StopRecording();
         cannon2.GetComponent<CubeMove2>().StopRecording();
         bullet2.GetComponent<CubeMove2>().StopRecording();
-
         foreach (Transform child in body.transform)
         {
             child.GetComponent<CubeMove2>().StopRecording();
             child.GetComponent<follow>().isActive = false;
         }
-
         foreach (GameObject trophee in trophees1)
         {
             trophee.GetComponent<CubeMove2>().StopRecording();
@@ -246,12 +285,14 @@ public class GameManager : MonoBehaviour
             trophee.GetComponent<CubeMove2>().StopRecording();
         }
 
-
-        if(player1Win() || player2Win()) { // if win
+        // Check if either player has won
+        if (player1Win() || player2Win())
+        {
             StartCoroutine(endGame());
         }
-        else{
-            // move the player to the room
+        else
+        {
+            // Move the player back to the room and update the turn text
             if (turn % 2 != 1)
             {
                 textMeshPro.GetComponent<TMPro.TextMeshPro>().text = "Player 1";
@@ -265,21 +306,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Coroutine for ending the game
     public IEnumerator endGame()
     {
-        // check if player 1 or player 2 won
-        // display the winner
-
-        // fire the fireworks
+        // Fire the fireworks
         foreach (Transform child in rockets.transform)
         {
-            // activate the rocket
+            // Activate the rocket
             child.gameObject.SetActive(true);
-            // wait random time between .1 and .5 seconds
+            // Wait for a random time between 0.1 and 0.5 seconds
             yield return new WaitForSeconds(Random.Range(.1f, .5f));
         }
 
-        // print the winner.
+        // Display the winner
         if (player1Win())
         {
             tempText.DisplayTextForSeconds("Player 1 wins !", 10);
@@ -290,9 +329,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Check if Player 1 has won
     private bool player1Win()
     {
-        foreach(GameObject trophee in trophees1)
+        foreach (GameObject trophee in trophees1)
         {
             if (!trophee.GetComponent<getDestroyed>().isDestroyed)
             {
@@ -302,9 +342,10 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
+    // Check if Player 2 has won
     private bool player2Win()
     {
-        foreach(GameObject trophee in trophees2)
+        foreach (GameObject trophee in trophees2)
         {
             if (!trophee.GetComponent<getDestroyed>().isDestroyed)
             {
