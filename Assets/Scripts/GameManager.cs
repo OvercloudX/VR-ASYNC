@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
     private int turn = 0;
 
     // Duration of each turn in seconds
-    private int turnsDuration = 10;
+    private int turnsDuration = 30;
 
     // Reference to a script for displaying temporary text
     public DisplayTemporaryText tempText;
