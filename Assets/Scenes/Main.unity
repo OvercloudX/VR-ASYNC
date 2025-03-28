@@ -5252,6 +5252,10 @@ PrefabInstance:
       propertyPath: blocksParent
       value: 
       objectReference: {fileID: 404380267}
+    - target: {fileID: 7559956658603516728, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blocksParent
+      value: 
+      objectReference: {fileID: 404380267}
     - target: {fileID: 7813583593032665634, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.13
