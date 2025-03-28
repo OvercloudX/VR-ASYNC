@@ -2667,6 +2667,10 @@ PrefabInstance:
       propertyPath: newMaterial
       value: 
       objectReference: {fileID: 2100000, guid: 4c70257773229794080ec37e0479c55b, type: 2}
+    - target: {fileID: 2277735664111053731, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blocksParent
+      value: 
+      objectReference: {fileID: 404380267}
     - target: {fileID: 3351537147879210962, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: m_IsKinematic
       value: 1
@@ -4359,6 +4363,10 @@ PrefabInstance:
       propertyPath: prefab
       value: 
       objectReference: {fileID: 7586973302364104779, guid: 22944cdb58cae3cb082a9a27aedde432, type: 3}
+    - target: {fileID: 2277735664111053731, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blocksParent
+      value: 
+      objectReference: {fileID: 404380267}
     - target: {fileID: 3351537147879210962, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: m_IsKinematic
       value: 1
