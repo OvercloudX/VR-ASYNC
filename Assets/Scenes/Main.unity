@@ -2646,6 +2646,14 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 1168995136}
+    - target: {fileID: 7385707149836437313, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blockPrefab
+      value: 
+      objectReference: {fileID: 7586973302364104779, guid: 22944cdb58cae3cb082a9a27aedde432, type: 3}
+    - target: {fileID: 7385707149836437313, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blocksParent
+      value: 
+      objectReference: {fileID: 404380267}
     - target: {fileID: 7813583593032665634, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.12
@@ -4737,6 +4745,14 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 1168995136}
+    - target: {fileID: 7385707149836437313, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blockPrefab
+      value: 
+      objectReference: {fileID: 7586973302364104779, guid: 22944cdb58cae3cb082a9a27aedde432, type: 3}
+    - target: {fileID: 7385707149836437313, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
+      propertyPath: blocksParent
+      value: 
+      objectReference: {fileID: 404380267}
     - target: {fileID: 7813583593032665634, guid: 18d5b0f0249b21b41acede4ef1a6f647, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.13
